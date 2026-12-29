@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 1,
+  "id": "ks-garage",
+  "name": "Garage cards",
+  "version": "0.1.1",
+  "minAndroidSdk": 24,
+  "minAppVersion": "2026.12.3",
+  "description": "Garage cards: two charger bars and a car card with battery, charging, actions and charging current.",
+  "author": "BunpGhost",
+  "license": "MIT",
+  "capabilities": [
+    "dashboard.card"
+  ],
+  "dashboard": {
+    "cards": [
+      {
+        "key": "car",
+        "name": "Car",
+        "description": "A car with its battery bar, status tag, art, actions and the Jaguar charging current.",
+        "icon": "mdi:car-electric",
+        "group": "information",
+        "template": "cards/car.json",
+        "size": {
+          "columns": 12,
+          "rows": "auto"
+        },
+        "settings": [
+          {
+            "key": "kind",
+            "type": "select",
+            "name": "Car",
+            "options": [
+              {
+                "value": "jag",
+                "label": "Jaguar I-PACE"
+              },
+              {
+                "value": "phev",
+                "label": "PHEV"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "chargers",
+        "name": "Charger bars",
+        "description": "The Jaguar and PHEV chargers: power bar, watts and power switch.",
+        "icon": "mdi:ev-station",
+        "group": "controls",
+        "template": "cards/chargers.json",
+        "size": {
+          "columns": 12,
+          "rows": "auto"
+        },
+        "settings": []
+      }
+    ]
+  }
+}

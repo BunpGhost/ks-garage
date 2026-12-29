@@ -1,0 +1,229 @@
+{
+ "type": "box",
+ "padding": [
+  6,
+  8,
+  6,
+  8
+ ],
+ "child": {
+  "type": "column",
+  "gap": 8,
+  "children": [
+   {
+    "type": "row",
+    "align": "center",
+    "gap": 8,
+    "children": [
+     {
+      "type": "vector",
+      "flex": 1,
+      "view_box": [
+       312,
+       26
+      ],
+      "fit": "contain",
+      "let": {
+       "w": "=num(state('sensor.pro_em_jaguar_em1_power'))",
+       "f": "=clamp((w ?? 0) / 3700, 0, 1)",
+       "k10": "=round((w ?? 0) / 100)",
+       "vtxt": "=w == null ? '—' : (w >= 1000 ? str(floor(k10 / 10)) + (k10 - floor(k10 / 10) * 10 > 0 ? ',' + str(k10 - floor(k10 / 10) * 10) : '') + ' kW' : str(round(w)) + ' W')"
+      },
+      "ops": [
+       {
+        "type": "text",
+        "x": 0,
+        "y": 13,
+        "text": "Jaguar",
+        "size": 11,
+        "weight": "semibold",
+        "baseline": "middle",
+        "fill": "skin.muted"
+       },
+       {
+        "type": "rect",
+        "x": 52,
+        "y": 4,
+        "w": 192,
+        "h": 18,
+        "r": 4,
+        "fill": "#eef1f6"
+       },
+       {
+        "type": "group",
+        "clip": {
+         "x": 52,
+         "y": 4,
+         "w": "=192 * f",
+         "h": 18,
+         "r": 4
+        },
+        "ops": [
+         {
+          "type": "rect",
+          "x": 52,
+          "y": 4,
+          "w": 192,
+          "h": 18,
+          "fill": {
+           "gradient": {
+            "type": "linear",
+            "colors": [
+             "#f5d90a",
+             "#e11d48"
+            ],
+            "begin": "left",
+            "end": "right"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "x": 312,
+        "y": 13,
+        "text": "=vtxt",
+        "size": 11,
+        "weight": "semibold",
+        "baseline": "middle",
+        "align": "end",
+        "fill": "skin.text"
+       }
+      ]
+     },
+     {
+      "type": "box",
+      "width": 32,
+      "height": 32,
+      "radius": 10,
+      "align": "center",
+      "fill": "=state('switch.pro_em_jaguar_switch_0') == 'on' ? '#dcfce7' : '#f0f3f9'",
+      "tap": {
+       "action": "perform-action",
+       "perform_action": "switch.toggle",
+       "target": {
+        "entity_id": "switch.pro_em_jaguar_switch_0"
+       }
+      },
+      "children": [
+       {
+        "type": "icon",
+        "icon": "mdi:power",
+        "size": 17,
+        "color": "=state('switch.pro_em_jaguar_switch_0') == 'on' ? '#16a34a' : '#9aa5b5'"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "row",
+    "align": "center",
+    "gap": 8,
+    "children": [
+     {
+      "type": "vector",
+      "flex": 1,
+      "view_box": [
+       312,
+       26
+      ],
+      "fit": "contain",
+      "let": {
+       "w": "=num(state('sensor.pro_em_phev_em1_power'))",
+       "f": "=clamp((w ?? 0) / 3700, 0, 1)",
+       "k10": "=round((w ?? 0) / 100)",
+       "vtxt": "=w == null ? '—' : (w >= 1000 ? str(floor(k10 / 10)) + (k10 - floor(k10 / 10) * 10 > 0 ? ',' + str(k10 - floor(k10 / 10) * 10) : '') + ' kW' : str(round(w)) + ' W')"
+      },
+      "ops": [
+       {
+        "type": "text",
+        "x": 0,
+        "y": 13,
+        "text": "PHEV",
+        "size": 11,
+        "weight": "semibold",
+        "baseline": "middle",
+        "fill": "skin.muted"
+       },
+       {
+        "type": "rect",
+        "x": 52,
+        "y": 4,
+        "w": 192,
+        "h": 18,
+        "r": 4,
+        "fill": "#eef1f6"
+       },
+       {
+        "type": "group",
+        "clip": {
+         "x": 52,
+         "y": 4,
+         "w": "=192 * f",
+         "h": 18,
+         "r": 4
+        },
+        "ops": [
+         {
+          "type": "rect",
+          "x": 52,
+          "y": 4,
+          "w": 192,
+          "h": 18,
+          "fill": {
+           "gradient": {
+            "type": "linear",
+            "colors": [
+             "#f5d90a",
+             "#e11d48"
+            ],
+            "begin": "left",
+            "end": "right"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "x": 312,
+        "y": 13,
+        "text": "=vtxt",
+        "size": 11,
+        "weight": "semibold",
+        "baseline": "middle",
+        "align": "end",
+        "fill": "skin.text"
+       }
+      ]
+     },
+     {
+      "type": "box",
+      "width": 32,
+      "height": 32,
+      "radius": 10,
+      "align": "center",
+      "fill": "=state('switch.pro_em_phev_switch_0') == 'on' ? '#dcfce7' : '#f0f3f9'",
+      "tap": {
+       "action": "perform-action",
+       "perform_action": "switch.toggle",
+       "target": {
+        "entity_id": "switch.pro_em_phev_switch_0"
+       }
+      },
+      "children": [
+       {
+        "type": "icon",
+        "icon": "mdi:power",
+        "size": 17,
+        "color": "=state('switch.pro_em_phev_switch_0') == 'on' ? '#16a34a' : '#9aa5b5'"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
