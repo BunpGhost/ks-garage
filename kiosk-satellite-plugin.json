@@ -3,7 +3,7 @@
   "apiVersion": 1,
   "id": "ks-garage",
   "name": "Garage cards",
-  "version": "0.1.1",
+  "version": "0.2.1",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.3",
   "description": "Garage cards: two charger bars and a car card with battery, charging, actions and charging current.",
@@ -50,6 +50,19 @@
         "icon": "mdi:ev-station",
         "group": "controls",
         "template": "cards/chargers.json",
+        "size": {
+          "columns": 12,
+          "rows": "auto"
+        },
+        "settings": []
+      },
+      {
+        "key": "jagdetails",
+        "name": "Jaguar details",
+        "description": "The Jaguar I-PACE details: range, odometer, 12 V battery and the four tyre pressures.",
+        "icon": "mdi:car-info",
+        "group": "information",
+        "template": "cards/jagdetails.json",
         "size": {
           "columns": 12,
           "rows": "auto"

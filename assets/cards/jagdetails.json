@@ -1,0 +1,317 @@
+{
+ "type": "box",
+ "padding": [
+  8,
+  10,
+  8,
+  10
+ ],
+ "let": {
+  "od": "=num(state('sensor.jag_odometer'))",
+  "odo": "=od != null ? floor(od) : 0",
+  "odk": "=floor(odo / 1000)",
+  "odr": "=odo - odk * 1000",
+  "odtxt": "=od == null ? '—' : str(odk) + ' ' + (odr < 100 ? (odr < 10 ? '00' : '0') : '') + str(odr) + ' km'",
+  "rg": "=num(state('sensor.jag_electric_range'))",
+  "rgtxt": "=rg == null ? '—' : str(round(rg)) + ' km'",
+  "v12": "=num(state('sensor.jag_12v_battery_voltage'))",
+  "v12t": "=v12 != null ? str(floor(round(v12 * 10) / 10)) + ',' + str(round(v12 * 10) - floor(round(v12 * 10) / 10) * 10) + ' V' : '—'",
+  "p1": "=num(state('sensor.jag_tyre_pressure_front_left'))",
+  "p2": "=num(state('sensor.jag_tyre_pressure_front_right'))",
+  "p3": "=num(state('sensor.jag_tyre_pressure_rear_left'))",
+  "p4": "=num(state('sensor.jag_tyre_pressure_rear_right'))"
+ },
+ "child": {
+  "type": "column",
+  "gap": 8,
+  "children": [
+   {
+    "type": "row",
+    "gap": 6,
+    "children": [
+     {
+      "type": "box",
+      "flex": 1,
+      "fill": "#f7f9fc",
+      "radius": 12,
+      "padding": [
+       6,
+       8,
+       6,
+       8
+      ],
+      "child": {
+       "type": "column",
+       "gap": 1,
+       "children": [
+        {
+         "type": "text",
+         "text": "AUTONOMIA",
+         "size": 10,
+         "weight": "semibold",
+         "color": "skin.muted",
+         "max_lines": 1
+        },
+        {
+         "type": "text",
+         "text": "=rgtxt",
+         "size": 14,
+         "weight": "bold",
+         "max_lines": 1
+        }
+       ]
+      }
+     },
+     {
+      "type": "box",
+      "flex": 1,
+      "fill": "#f7f9fc",
+      "radius": 12,
+      "padding": [
+       6,
+       8,
+       6,
+       8
+      ],
+      "child": {
+       "type": "column",
+       "gap": 1,
+       "children": [
+        {
+         "type": "text",
+         "text": "ODÓMETRO",
+         "size": 10,
+         "weight": "semibold",
+         "color": "skin.muted",
+         "max_lines": 1
+        },
+        {
+         "type": "text",
+         "text": "=odtxt",
+         "size": 14,
+         "weight": "bold",
+         "max_lines": 1
+        }
+       ]
+      }
+     },
+     {
+      "type": "box",
+      "flex": 1,
+      "fill": "#f7f9fc",
+      "radius": 12,
+      "padding": [
+       6,
+       8,
+       6,
+       8
+      ],
+      "child": {
+       "type": "column",
+       "gap": 1,
+       "children": [
+        {
+         "type": "text",
+         "text": "BATERIA 12 V",
+         "size": 10,
+         "weight": "semibold",
+         "color": "skin.muted",
+         "max_lines": 1
+        },
+        {
+         "type": "text",
+         "text": "=v12t",
+         "size": 14,
+         "weight": "bold",
+         "max_lines": 1
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "type": "row",
+    "gap": 6,
+    "align": "center",
+    "children": [
+     {
+      "type": "text",
+      "text": "Pneus",
+      "size": 11,
+      "weight": "bold",
+      "flex": 1
+     },
+     {
+      "type": "text",
+      "text": "mín. 2,4 bar",
+      "size": 10,
+      "color": "skin.muted"
+     }
+    ]
+   },
+   {
+    "type": "row",
+    "gap": 6,
+    "children": [
+     {
+      "type": "box",
+      "flex": 1,
+      "fill": "=p1 == null ? '#f7f9fc' : (p1 < 2.4 ? '#fee2e2' : '#f7f9fc')",
+      "radius": 10,
+      "padding": [
+       6,
+       4,
+       6,
+       4
+      ],
+      "tap": {
+       "action": "more-info",
+       "entity": "sensor.jag_tyre_pressure_p1"
+      },
+      "child": {
+       "type": "column",
+       "gap": 1,
+       "align": "center",
+       "children": [
+        {
+         "type": "text",
+         "text": "DD",
+         "size": 10,
+         "weight": "semibold",
+         "color": "skin.muted",
+         "max_lines": 1
+        },
+        {
+         "type": "text",
+         "text": "=p1 == null ? '—' : str(floor(round(p1 * 100) / 100)) + ',' + ((round(p1 * 100) % 100) < 10 ? '0' : '') + str(round(p1 * 100) % 100)",
+         "size": 13,
+         "weight": "bold",
+         "color": "=p1 == null ? '#334155' : (p1 < 2.4 ? '#b91c1c' : '#15803d')",
+         "max_lines": 1
+        }
+       ]
+      }
+     },
+     {
+      "type": "box",
+      "flex": 1,
+      "fill": "=p2 == null ? '#f7f9fc' : (p2 < 2.4 ? '#fee2e2' : '#f7f9fc')",
+      "radius": 10,
+      "padding": [
+       6,
+       4,
+       6,
+       4
+      ],
+      "tap": {
+       "action": "more-info",
+       "entity": "sensor.jag_tyre_pressure_p2"
+      },
+      "child": {
+       "type": "column",
+       "gap": 1,
+       "align": "center",
+       "children": [
+        {
+         "type": "text",
+         "text": "DE",
+         "size": 10,
+         "weight": "semibold",
+         "color": "skin.muted",
+         "max_lines": 1
+        },
+        {
+         "type": "text",
+         "text": "=p2 == null ? '—' : str(floor(round(p2 * 100) / 100)) + ',' + ((round(p2 * 100) % 100) < 10 ? '0' : '') + str(round(p2 * 100) % 100)",
+         "size": 13,
+         "weight": "bold",
+         "color": "=p2 == null ? '#334155' : (p2 < 2.4 ? '#b91c1c' : '#15803d')",
+         "max_lines": 1
+        }
+       ]
+      }
+     },
+     {
+      "type": "box",
+      "flex": 1,
+      "fill": "=p3 == null ? '#f7f9fc' : (p3 < 2.4 ? '#fee2e2' : '#f7f9fc')",
+      "radius": 10,
+      "padding": [
+       6,
+       4,
+       6,
+       4
+      ],
+      "tap": {
+       "action": "more-info",
+       "entity": "sensor.jag_tyre_pressure_p3"
+      },
+      "child": {
+       "type": "column",
+       "gap": 1,
+       "align": "center",
+       "children": [
+        {
+         "type": "text",
+         "text": "TE",
+         "size": 10,
+         "weight": "semibold",
+         "color": "skin.muted",
+         "max_lines": 1
+        },
+        {
+         "type": "text",
+         "text": "=p3 == null ? '—' : str(floor(round(p3 * 100) / 100)) + ',' + ((round(p3 * 100) % 100) < 10 ? '0' : '') + str(round(p3 * 100) % 100)",
+         "size": 13,
+         "weight": "bold",
+         "color": "=p3 == null ? '#334155' : (p3 < 2.4 ? '#b91c1c' : '#15803d')",
+         "max_lines": 1
+        }
+       ]
+      }
+     },
+     {
+      "type": "box",
+      "flex": 1,
+      "fill": "=p4 == null ? '#f7f9fc' : (p4 < 2.4 ? '#fee2e2' : '#f7f9fc')",
+      "radius": 10,
+      "padding": [
+       6,
+       4,
+       6,
+       4
+      ],
+      "tap": {
+       "action": "more-info",
+       "entity": "sensor.jag_tyre_pressure_p4"
+      },
+      "child": {
+       "type": "column",
+       "gap": 1,
+       "align": "center",
+       "children": [
+        {
+         "type": "text",
+         "text": "TD",
+         "size": 10,
+         "weight": "semibold",
+         "color": "skin.muted",
+         "max_lines": 1
+        },
+        {
+         "type": "text",
+         "text": "=p4 == null ? '—' : str(floor(round(p4 * 100) / 100)) + ',' + ((round(p4 * 100) % 100) < 10 ? '0' : '') + str(round(p4 * 100) % 100)",
+         "size": 13,
+         "weight": "bold",
+         "color": "=p4 == null ? '#334155' : (p4 < 2.4 ? '#b91c1c' : '#15803d')",
+         "max_lines": 1
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

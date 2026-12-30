@@ -151,14 +151,14 @@
      },
      {
       "type": "text",
-      "x": 310,
+      "x": "=offline ? 310 : (fillw > 60 ? fillw - 8 : 310)",
       "y": 15,
       "text": "=btxt",
       "size": 13,
       "weight": "bold",
       "baseline": "middle",
       "align": "end",
-      "fill": "skin.text"
+      "fill": "=offline ? '#5a6675' : (fillw > 60 ? '#ffffff' : skin.text)"
      }
     ]
    },
@@ -198,7 +198,7 @@
          },
          {
           "type": "text",
-          "text": "A hora",
+          "text": "=ag == 'on' ? 'A hora' : 'Off'",
           "size": 11,
           "weight": "semibold",
           "color": "=ag == 'on' ? '#15803d' : 'skin.muted'",
@@ -298,8 +298,8 @@
       ],
       "fill": "=plow ? '#fee2e2' : '#e0f2fe'",
       "tap": {
-       "action": "more-info",
-       "entity": "sensor.jag_tyre_pressure_front_left"
+       "action": "navigate",
+       "navigation_path": "#pneus"
       },
       "children": [
        {
@@ -315,7 +315,7 @@
          },
          {
           "type": "text",
-          "text": "Tires",
+          "text": "Pneus",
           "size": 11,
           "weight": "semibold",
           "color": "=plow ? '#b91c1c' : '#0369a1'",
@@ -581,7 +581,7 @@
          },
          {
           "type": "text",
-          "text": "À noite",
+          "text": "=night == 'on' ? 'À noite' : 'Off'",
           "size": 10,
           "weight": "semibold",
           "color": "=night == 'on' ? '#15803d' : 'skin.muted'",
